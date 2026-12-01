@@ -1,4 +1,4 @@
-"""Build OpticalMagneticLab 2.0 COM with an independent Qt-free NI worker."""
+"""Build OpticalMagneticLab 2.1 COM with an independent Qt-free NI worker."""
 import argparse
 import hashlib
 import importlib.metadata
@@ -47,7 +47,7 @@ def test_executable(exe, report):
     data = json.loads(report.read_text(encoding='utf-8'))
     if not data.get('ok') or not data.get('frozen') or data.get('qt_platform') != 'windows':
         raise RuntimeError(f'Frozen Windows GUI check failed: {data}')
-    for flag in ('ni_input_only_verified','same_sign_scan_without_zero_verified','serial_polarity_reversal_verified','dark_subtraction_verified','oscillator_controls_and_metadata_verified','defaults_saved_without_hardware_write',
+    for flag in ('unknown_manual_sign_does_not_send_commands','raw_hall_voltage_and_terminal_visible','ni_input_only_verified','same_sign_scan_without_zero_verified','serial_polarity_reversal_verified','dark_subtraction_verified','oscillator_controls_and_metadata_verified','defaults_saved_without_hardware_write',
                  'ni_children_without_qt','connect_does_not_change_current','gain_live_verified','dual_internal_harmonics_verified','full_point_photo_normalization_verified',
                  'arcseconds_verified','faraday_centered_verified','raw_daq_stream_verified',
                  'hysteresis_current_hold_verified','stop_preserves_current_verified','explicit_finish_zero_verified',
@@ -85,10 +85,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     script = Path(__file__).resolve()
     repo = script.parents[2] if len(script.parents) > 2 else script.parent
-    local_source = script.with_name('OpticalMagneticLab_v2_COM.zip')
+    local_source = script.with_name('OpticalMagneticLab_v2_1_COM.zip')
     archive_folder = script.parent if local_source.exists() else repo / 'updates'
-    parser.add_argument('--source', type=Path, default=archive_folder / 'OpticalMagneticLab_v2_COM.zip')
-    parser.add_argument('--output', type=Path, default=archive_folder / 'OpticalMagneticLab_v2_COM_Windows_x64.zip')
+    parser.add_argument('--source', type=Path, default=archive_folder / 'OpticalMagneticLab_v2_1_COM.zip')
+    parser.add_argument('--output', type=Path, default=archive_folder / 'OpticalMagneticLab_v2_1_COM_Windows_x64.zip')
     parser.add_argument('--prepare-only', action='store_true')
     args = parser.parse_args()
     if not args.prepare_only and (sys.platform != 'win32' or platform.architecture()[0] != '64bit'):
@@ -150,7 +150,7 @@ def main():
         print('Frozen application passed checks in ASCII and Cyrillic directories.', flush=True)
         versions = {name: importlib.metadata.version(name) for name in
                     ('PyQt5', 'PyQt5-Qt5', 'PyQt5-sip', 'numpy', 'pyqtgraph', 'nidaqmx', 'nitypes', 'PyVISA', 'pyserial', 'matplotlib', 'Pillow', 'PyInstaller')}
-        manifest = {'application': NAME, 'version': '2.0-com', 'target': 'Windows x64',
+        manifest = {'application': NAME, 'version': '2.1-com', 'target': 'Windows x64',
                     'source_archive_sha256': SOURCE_SHA256, 'exe_sha256': sha256(exe),
                     'ni_worker_sha256':sha256(bundle/'NIWorker'/'OpticalNIWorker.exe'),
                     'packages': versions, 'smoke': smoke, 'unicode_path_smoke': unicode_smoke,
