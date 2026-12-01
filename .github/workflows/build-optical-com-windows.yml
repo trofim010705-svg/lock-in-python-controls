@@ -1,0 +1,57 @@
+name: Build Optical Magnetic Lab COM Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [work]
+    paths:
+      - '.github/workflows/build-optical-com-windows.yml'
+      - 'tools/optical_com_windows/**'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: optical-com-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: '1'
+      MPLBACKEND: Agg
+    steps:
+      - name: Checkout reviewed source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Set up Python 3.11 x64
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+          architecture: x64
+      - name: Install Windows dependencies
+        run: python -m pip install --only-binary=:all: -r tools/optical_lab_windows/requirements-build.txt
+      - name: Prepare source and verify unchanged COM protocol
+        run: python tools/optical_com_windows/prepare.py
+      - name: Test and build Windows applications
+        run: python tools/optical_com_windows/build.py
+      - name: Store verified archives
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: OpticalMagneticLab-2.0-COM-Windows-x64
+          path: |
+            updates/OpticalMagneticLab_v2_COM.zip
+            updates/OpticalMagneticLab_v2_COM.sha256
+            updates/OpticalMagneticLab_v2_COM_Windows_x64.zip
+            updates/OpticalMagneticLab_v2_COM_Windows_x64.sha256
+          if-no-files-found: error
+          retention-days: 30
+      - name: Publish tested source and EXE
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create optical-magnetic-lab-v2-com updates/OpticalMagneticLab_v2_COM.zip updates/OpticalMagneticLab_v2_COM.sha256 updates/OpticalMagneticLab_v2_COM_Windows_x64.zip updates/OpticalMagneticLab_v2_COM_Windows_x64.sha256 --target $env:GITHUB_SHA --title 'Optical Magnetic Lab 2.0 COM: GEN60-40 magnet and dual harmonic optics' --notes 'Replaces NI AO magnet control with the unchanged Magnetic Lab 1.4 GEN60-40/shared-relay COM protocol. NI is input-only (AI1/AI0 photodetectors, AI3 Hall). Preserves dual harmonics, x25.2 and dark subtraction, arcsecond amplitudes, Faraday plots/centering, oscillator controls/metadata, defaults, fixed-field/sweep/hysteresis modes and data exports. Same-sign changes preserve current without zero; polarity changes use the legacy verified-zero sequence. Source and Windows EXE tested with simulated devices in ASCII and Cyrillic paths.'
+          exit $LASTEXITCODE
