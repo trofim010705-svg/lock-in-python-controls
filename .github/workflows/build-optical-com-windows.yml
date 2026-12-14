@@ -39,12 +39,12 @@ jobs:
       - name: Store verified archives
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: OpticalMagneticLab-2.1-COM-Windows-x64
+          name: OpticalMagneticLab-2.2-COM-Windows-x64
           path: |
-            updates/OpticalMagneticLab_v2_1_COM.zip
-            updates/OpticalMagneticLab_v2_1_COM.sha256
-            updates/OpticalMagneticLab_v2_1_COM_Windows_x64.zip
-            updates/OpticalMagneticLab_v2_1_COM_Windows_x64.sha256
+            updates/OpticalMagneticLab_v2_2_COM.zip
+            updates/OpticalMagneticLab_v2_2_COM.sha256
+            updates/OpticalMagneticLab_v2_2_COM_Windows_x64.zip
+            updates/OpticalMagneticLab_v2_2_COM_Windows_x64.sha256
           if-no-files-found: error
           retention-days: 30
       - name: Publish tested source and EXE
@@ -53,5 +53,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          gh release create optical-magnetic-lab-v2-1-com updates/OpticalMagneticLab_v2_1_COM.zip updates/OpticalMagneticLab_v2_1_COM.sha256 updates/OpticalMagneticLab_v2_1_COM_Windows_x64.zip updates/OpticalMagneticLab_v2_1_COM_Windows_x64.sha256 --target $env:GITHUB_SHA --title 'Optical Magnetic Lab 2.1 COM: interrupted relay guard and raw Hall voltage' --notes 'Fixes silent positive-polarity fallback after an interrupted H/X command. Uncertain relay state survives COM reconnect; no relay replay or current restart until explicit actual-sign confirmation. Shows raw Hall AI3 voltage in mV, active terminal mode and calibration alongside field in mT. Hall conversion is unchanged. Does not claim to fix a USB device disappearing from Windows. GEN wire driver and NI input-only backend are unchanged. Windows source tests and frozen demo checks run before publication.'
+          gh release create optical-magnetic-lab-v2-2-com updates/OpticalMagneticLab_v2_2_COM.zip updates/OpticalMagneticLab_v2_2_COM.sha256 updates/OpticalMagneticLab_v2_2_COM_Windows_x64.zip updates/OpticalMagneticLab_v2_2_COM_Windows_x64.sha256 --target $env:GITHUB_SHA --title 'Optical Magnetic Lab 2.2 COM: sample theta/phi and compact interface' --notes 'Adds manual sample theta (angle between sample plane and magnetic field) and azimuth phi, both in degrees. Values are frozen at Start, saved in experiment/point metadata and appended to signal.dat and summary.dat; PNG/PDF titles include the angles. More compact fonts, controls and four settings tabs reduce scrolling; Start/Stop and orientation remain visible. Preserves input-only NI, dual harmonics, current-hold behavior and the interrupted-relay guard. Verified by source tests and frozen Windows demo checks, including laptop layout at 1280x720.'
           exit $LASTEXITCODE
