@@ -19,7 +19,7 @@ def main():
         assert p.is_relative_to(root.resolve())
         p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(content.encode('utf-8'))
         if p.suffix=='.py':py_compile.compile(str(p),doraise=True)
-    archive=repo/'updates/OpticalMagneticLab_v2_3_COM.zip'
+    archive=repo/'updates/OpticalMagneticLab_v2_4_COM.zip'
     with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
         for name in sorted(files):z.write(root/name,'OpticalMagneticLab/'+name)
     with zipfile.ZipFile(archive) as z:assert z.testzip() is None
