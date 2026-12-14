@@ -39,12 +39,12 @@ jobs:
       - name: Store verified archives
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: OpticalMagneticLab-2.3-COM-Windows-x64
+          name: OpticalMagneticLab-2.4-COM-Windows-x64
           path: |
-            updates/OpticalMagneticLab_v2_3_COM.zip
-            updates/OpticalMagneticLab_v2_3_COM.sha256
-            updates/OpticalMagneticLab_v2_3_COM_Windows_x64.zip
-            updates/OpticalMagneticLab_v2_3_COM_Windows_x64.sha256
+            updates/OpticalMagneticLab_v2_4_COM.zip
+            updates/OpticalMagneticLab_v2_4_COM.sha256
+            updates/OpticalMagneticLab_v2_4_COM_Windows_x64.zip
+            updates/OpticalMagneticLab_v2_4_COM_Windows_x64.sha256
           if-no-files-found: error
           retention-days: 30
       - name: Publish tested source and EXE
@@ -53,5 +53,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          gh release create optical-magnetic-lab-v2-3-com updates/OpticalMagneticLab_v2_3_COM.zip updates/OpticalMagneticLab_v2_3_COM.sha256 updates/OpticalMagneticLab_v2_3_COM_Windows_x64.zip updates/OpticalMagneticLab_v2_3_COM_Windows_x64.sha256 --target $env:GITHUB_SHA --title 'Optical Magnetic Lab 2.3 COM: Internal frequencies and input diagnostics' --notes 'Fixes Internal Dual Harmonic frequency indication using actual OF. readback multiplied by validated REFN1/REFN2. Raw FRQ replies are retained without unverified Hz labels. Adds a read-only input/frequency diagnostic report with direct ST payload and USB status bytes, clearer input-overload identification, and separate input/output overload sample counts. Preserves theta/phi exports, compact controls and magnet current-hold behavior. Source tests and frozen Windows demo checks run before publication.'
+          gh release create optical-magnetic-lab-v2-4-com updates/OpticalMagneticLab_v2_4_COM.zip updates/OpticalMagneticLab_v2_4_COM.sha256 updates/OpticalMagneticLab_v2_4_COM_Windows_x64.zip updates/OpticalMagneticLab_v2_4_COM_Windows_x64.sha256 --target $env:GITHUB_SHA --title 'Optical Magnetic Lab 2.4 COM: One-second fixed-current drift logger' --notes 'Adds a dedicated drift tab with a fixed current or one-time signed setpoint, independent non-overlapping 1 s NI windows, raw Hall and photodiode recording, absolute Faraday and first-sample delta, asynchronous dual-harmonic Lock-in and GEN readings with timestamps and quality flags. Includes event markers, twelve live/exported time plots and reconnect without setpoint replay. No current zero at Stop or finish in this mode. Tested source and frozen Windows demo before publication.'
           exit $LASTEXITCODE
