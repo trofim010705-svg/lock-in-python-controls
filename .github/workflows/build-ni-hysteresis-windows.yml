@@ -39,12 +39,12 @@ jobs:
       - name: Store verified archives
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: NIHysteresis-1.0-Windows-x64
+          name: NIHysteresis-1.1-Windows-x64
           path: |
-            updates/NIHysteresis_v1_0.zip
-            updates/NIHysteresis_v1_0.sha256
-            updates/NIHysteresis_v1_0_Windows_x64.zip
-            updates/NIHysteresis_v1_0_Windows_x64.sha256
+            updates/NIHysteresis_v1_1.zip
+            updates/NIHysteresis_v1_1.sha256
+            updates/NIHysteresis_v1_1_Windows_x64.zip
+            updates/NIHysteresis_v1_1_Windows_x64.sha256
           if-no-files-found: error
           retention-days: 30
       - name: Publish tested source and EXE
@@ -53,5 +53,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          gh release create ni-hysteresis-v1-0 updates/NIHysteresis_v1_0.zip updates/NIHysteresis_v1_0.sha256 updates/NIHysteresis_v1_0_Windows_x64.zip updates/NIHysteresis_v1_0_Windows_x64.sha256 --target $env:GITHUB_SHA --title 'NI Hysteresis 1.0: APFI0 cycle capture and laser noise' --notes 'Input-only NI USB-6363 acquisition at 100 kSa/s/channel. AI2 Diff RSE, AI1 plus RSE and AI0 minus RSE scaled x25.2, AI3 Hall Differential. APFI0 analog comparator and buffered sample counter identify full periods. Includes dynamic hysteresis and time plots, phase averaging, raw and calibrated centered Faraday tables, defaults, PNG/PDF exports and a separate trigger-free detector/laser noise tab with SNR and PSD. Source and frozen Windows demo checks pass before release. The physical APFI0 route must be verified on the connected hardware.'
+          gh release create ni-hysteresis-v1-1 updates/NIHysteresis_v1_1.zip updates/NIHysteresis_v1_1.sha256 updates/NIHysteresis_v1_1_Windows_x64.zip updates/NIHysteresis_v1_1_Windows_x64.sha256 --target $env:GITHUB_SHA --title 'NI Hysteresis 1.1: reliable averaging and larger controls' --notes 'Larger interface, automatic averaging grid from the first native period, fast lossless binary recording during acquisition, and full text-table conversion in a separate process after capture. Keeps the accumulated average visible after completion or errors until the operator explicitly switches to the live period. Preserves every raw scan and the previous calibrated table/figure formats. Source tests and frozen Windows demo checks run before release.'
           exit $LASTEXITCODE
