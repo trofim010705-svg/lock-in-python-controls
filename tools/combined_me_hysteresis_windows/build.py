@@ -27,7 +27,7 @@ def main():
         worker=work/'worker_dist/LabNIWorker'
         assert not any('qt' in p.name.lower() for p in worker.rglob('*') if p.suffix.lower() in ('.dll','.pyd'))
         cmd=[sys.executable,'-m','PyInstaller','--noconfirm','--clean','--onedir','--windowed','--collect-all','nidaqmx',
-             '--recursive-copy-metadata','nidaqmx','--collect-all','pyvisa','--hidden-import','lockin_7230_usb','--hidden-import','matplotlib.backends.backend_pdf',
+             '--recursive-copy-metadata','nidaqmx','--collect-all','pyvisa','--hidden-import','lockin_7230_usb','--hidden-import','selftest','--hidden-import','selftest_optical','--hidden-import','selftest_hyst','--hidden-import','matplotlib.backends.backend_pdf',
              '--name','MEHysteresisLab','--distpath',str(work/'dist'),'--workpath',str(work/'build'),
              '--specpath',str(work/'spec'),str(source/'launcher.py')]
         run(cmd,source,600);bundle=work/'dist/MEHysteresisLab';shutil.copytree(worker,bundle/'NIWorker')
