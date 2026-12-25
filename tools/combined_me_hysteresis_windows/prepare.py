@@ -9,7 +9,7 @@ def main():
         path=(root/name).resolve();assert path.is_relative_to(root.resolve())
         path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(text.encode('utf-8'))
         if path.suffix=='.py':py_compile.compile(str(path),doraise=True)
-    target=repo/'updates'/'MEHysteresisLab_v1_0.zip';target.parent.mkdir(exist_ok=True)
+    target=repo/'updates'/'MEHysteresisLab_v1_1.zip';target.parent.mkdir(exist_ok=True)
     with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED) as z:
         for name in sorted(files):z.write(root/name,'MEHysteresisLab/'+name)
     with zipfile.ZipFile(target) as z:assert z.testzip() is None

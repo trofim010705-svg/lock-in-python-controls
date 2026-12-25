@@ -7,7 +7,7 @@ def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def run(cmd,cwd,timeout):subprocess.run(cmd,cwd=cwd,check=True,timeout=timeout)
 def main():
     assert sys.platform=='win32' and struct.calcsize('P')==8
-    repo=Path(__file__).resolve().parents[2];archive=repo/'updates/MEHysteresisLab_v1_0.zip'
+    repo=Path(__file__).resolve().parents[2];archive=repo/'updates/MEHysteresisLab_v1_1.zip'
     source_sha=archive.with_suffix('.sha256').read_text(encoding='ascii').split()[0]
     assert sha(archive)==source_sha
     with tempfile.TemporaryDirectory(prefix='ni_hyst_build_') as tmp:
@@ -61,7 +61,7 @@ def main():
                          'hysteresis_raw_processed_saved_verified','hysteresis_frozen_sample_metadata_verified',
                          'automatic_grid_and_binary_recording_verified','mode_switch_preserves_current_verified',
                          'separate_NI_modes_verified','sample_x_conversion_verified','mode_profiles_verified',
-                         'threads_stopped','close_preserved_current'):assert data.get(flag),(flag,data)
+                         'threads_stopped','close_preserved_current','real_connection_buttons_verified'):assert data.get(flag),(flag,data)
             assert data['qt_platform']=='windows'
             reports.append(data);print('Frozen '+label+': '+json.dumps(data,ensure_ascii=True),flush=True)
         for name in ('PyQt5','PyQt5-Qt5','PyQt5-sip','numpy','pyqtgraph','nidaqmx','nitypes','PyVISA','pyserial','matplotlib','Pillow','PyInstaller'):
@@ -76,11 +76,11 @@ def main():
         shutil.copytree(source,bundle/'Source',ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
         shutil.copy2(archive,bundle/'Source'/archive.name)
         shutil.copy2(source/'README_RU.md',bundle/'README_RU.md')
-        info=dict(application='ME & Hysteresis Lab',version='1.0',source_sha256=source_sha,exe_sha256=sha(exe),
+        info=dict(application='ME & Hysteresis Lab',version='1.1',source_sha256=source_sha,exe_sha256=sha(exe),
                   worker_sha256=sha(bundle/'NIWorker/LabNIWorker.exe'),smoke=reports,legacy_smoke=legacy,
                   packages={name:version(name) for name in ('PyQt5','numpy','pyqtgraph','nidaqmx','matplotlib','PyInstaller')})
         (bundle/'build_info.json').write_text(json.dumps(info,ensure_ascii=False,indent=2),encoding='utf-8')
-        output=repo/'updates/MEHysteresisLab_v1_0_Windows_x64.zip'
+        output=repo/'updates/MEHysteresisLab_v1_1_Windows_x64.zip'
         with zipfile.ZipFile(output,'w',zipfile.ZIP_DEFLATED) as z:
             for path in sorted(bundle.rglob('*')):
                 if path.is_file():z.write(path,Path('MEHysteresisLab')/path.relative_to(bundle))
