@@ -39,12 +39,12 @@ jobs:
       - name: Store verified archives
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: MEHysteresisLab-1.1-Windows-x64
+          name: MEHysteresisLab-1.2-Windows-x64
           path: |
-            updates/MEHysteresisLab_v1_1.zip
-            updates/MEHysteresisLab_v1_1.sha256
-            updates/MEHysteresisLab_v1_1_Windows_x64.zip
-            updates/MEHysteresisLab_v1_1_Windows_x64.sha256
+            updates/MEHysteresisLab_v1_2.zip
+            updates/MEHysteresisLab_v1_2.sha256
+            updates/MEHysteresisLab_v1_2_Windows_x64.zip
+            updates/MEHysteresisLab_v1_2_Windows_x64.sha256
           if-no-files-found: error
           retention-days: 30
       - name: Publish tested source and EXE
@@ -53,5 +53,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          gh release create me-hysteresis-lab-v1-1 updates/MEHysteresisLab_v1_1.zip updates/MEHysteresisLab_v1_1.sha256 updates/MEHysteresisLab_v1_1_Windows_x64.zip updates/MEHysteresisLab_v1_1_Windows_x64.sha256 --target $env:GITHUB_SHA --title 'ME & Hysteresis Lab 1.1: fix NI and magnet connection buttons' --notes 'Fixes Qt clicked(bool) argument forwarding in protected ME controls. NI and GEN connection buttons now call their handlers with the proper arguments. Adds source regression tests and frozen Windows checks using actual button clicks, including reconnect after switching modes. Retains the mode interlock, current-hold policy, calibration profiles and raw/processed exports.'
+          gh release create me-hysteresis-lab-v1-2 updates/MEHysteresisLab_v1_2.zip updates/MEHysteresisLab_v1_2.sha256 updates/MEHysteresisLab_v1_2_Windows_x64.zip updates/MEHysteresisLab_v1_2_Windows_x64.sha256 --target $env:GITHUB_SHA --title 'ME & Hysteresis Lab 1.2: confirmed small-current setpoints' --notes 'Adds an explicit enabled-by-default option for nonzero currents up to 0.1 A: confirm programmed PC and output ON, require MC no higher than 0.11 A, then apply the configured settling delay and measure using the Hall field. Exact MC matching is not claimed. PC and start/end MC plus verification flags are retained in tables and metadata. Wrong setpoint, output OFF, large residual current and communication failures remain blocking. Strict zero verification before relay reversal is unchanged. Includes regression and frozen demo scans with a simulated MC offset at 0.01 and 0.02 A.'
           exit $LASTEXITCODE
