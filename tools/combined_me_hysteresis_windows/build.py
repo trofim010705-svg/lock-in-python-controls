@@ -15,7 +15,8 @@ def main():
         with zipfile.ZipFile(archive) as z:
             assert all((work/'source'/i.filename).resolve().is_relative_to((work/'source').resolve()) for i in z.infolist())
             z.extractall(work/'source')
-        run([sys.executable,'-m','unittest','discover','-s','tests','-v'],source,150)
+        test_entry='import faulthandler,unittest; faulthandler.dump_traceback_later(60,repeat=True); unittest.main(module=None)'
+        run([sys.executable,'-c',test_entry,'discover','-s','tests','-v'],source,150)
         os.environ['OPTICAL_NI_STARTUP_LOGDIR']=str(work/'worker_logs')
         worker_cmd=[sys.executable,'-m','PyInstaller','--noconfirm','--clean','--onedir','--windowed',
             '--collect-all','nidaqmx','--recursive-copy-metadata','nidaqmx','--hidden-import','ni_native','--hidden-import','hyst_ni_native','--hidden-import','models','--hidden-import','sample']
