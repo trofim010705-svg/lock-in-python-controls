@@ -6,7 +6,7 @@ def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def run(cmd,cwd,timeout):subprocess.run(cmd,cwd=cwd,check=True,timeout=timeout)
 def main():
     assert sys.platform=="win32" and struct.calcsize("P")==8
-    repo=Path(__file__).resolve().parents[2];archive=repo/"updates/QuadratureFieldProcessor_v1_0.zip"
+    repo=Path(__file__).resolve().parents[2];archive=repo/"updates/QuadratureFieldProcessor_v1_1.zip"
     source_sha=archive.with_suffix(".sha256").read_text().split()[0];assert sha(archive)==source_sha
     with tempfile.TemporaryDirectory(prefix="quadrature_build_") as tmp:
         work=Path(tmp);source=work/"source"/"QuadratureFieldProcessor"
@@ -36,7 +36,7 @@ def main():
                 raise
             data=json.loads(report.read_text(encoding="utf-8"))
             for key in ("ok","frozen","metadata_and_equal_point_center_verified","two_direction_live_controls_verified",
-                        "independent_harmonics_verified","fixed_orthogonal_PCA_verified","full_GUI_render_verified",
+                        "first_harmonic_only_verified","two_plots_only_verified","optional_CSV_verified","fixed_orthogonal_PCA_verified","full_GUI_render_verified",
                         "PNG_PDF_SVG_exports_verified","CSV_JSON_reproducibility_verified","originals_unchanged_verified",
                         "unicode_paths_verified","reset_verified"):assert data.get(key),(key,data)
             assert data["qt_platform"]=="windows"
@@ -52,10 +52,10 @@ def main():
         if pylicense.is_file():shutil.copy2(pylicense,bundle/"Licenses"/"Python-LICENSE.txt")
         shutil.copytree(source,bundle/"Source",ignore=shutil.ignore_patterns("__pycache__","*.pyc"))
         shutil.copy2(archive,bundle/"Source"/archive.name);shutil.copy2(source/"README_RU.md",bundle/"README_RU.md")
-        info=dict(application="Quadrature Field Processor",version="1.0",source_sha256=source_sha,
+        info=dict(application="Quadrature Field Processor",version="1.1",source_sha256=source_sha,
                   exe_sha256=sha(exe),smoke=reports,packages={name:version(name) for name in ("PyQt5","numpy","matplotlib","PyInstaller")})
         (bundle/"build_info.json").write_text(json.dumps(info,ensure_ascii=False,indent=2),encoding="utf-8")
-        output=repo/"updates/QuadratureFieldProcessor_v1_0_Windows_x64.zip"
+        output=repo/"updates/QuadratureFieldProcessor_v1_1_Windows_x64.zip"
         with zipfile.ZipFile(output,"w",zipfile.ZIP_DEFLATED) as z:
             for path in sorted(bundle.rglob("*")):
                 if path.is_file():z.write(path,Path("QuadratureFieldProcessor")/path.relative_to(bundle))

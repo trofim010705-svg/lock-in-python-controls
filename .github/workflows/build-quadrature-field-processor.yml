@@ -36,12 +36,12 @@ jobs:
       - name: Store verified archives
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: QuadratureFieldProcessor-1.0-Windows-x64
+          name: QuadratureFieldProcessor-1.1-Windows-x64
           path: |
-            updates/QuadratureFieldProcessor_v1_0.zip
-            updates/QuadratureFieldProcessor_v1_0.sha256
-            updates/QuadratureFieldProcessor_v1_0_Windows_x64.zip
-            updates/QuadratureFieldProcessor_v1_0_Windows_x64.sha256
+            updates/QuadratureFieldProcessor_v1_1.zip
+            updates/QuadratureFieldProcessor_v1_1.sha256
+            updates/QuadratureFieldProcessor_v1_1_Windows_x64.zip
+            updates/QuadratureFieldProcessor_v1_1_Windows_x64.sha256
           if-no-files-found: error
           retention-days: 30
       - name: Publish tested source and EXE
@@ -50,5 +50,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          gh release create quadrature-field-processor-v1-0 updates/QuadratureFieldProcessor_v1_0.zip updates/QuadratureFieldProcessor_v1_0.sha256 updates/QuadratureFieldProcessor_v1_0_Windows_x64.zip updates/QuadratureFieldProcessor_v1_0_Windows_x64.sha256 --target $env:GITHUB_SHA --title 'Quadrature Field Processor 1.0' --notes 'Offline processing of native ME measurement folders. Equal field-point X/Y centering, independent 1f/2f principal directions and live center shifts, sample theta/phi/x/E, amplitude/phase/complex-plane plots and reproducible PNG/PDF/SVG plus CSV/JSON exports. Numerical checks and frozen Windows tests using the actual measurement writer run before publication. No instrument drivers required.'
+          gh release create quadrature-field-processor-v1-1 updates/QuadratureFieldProcessor_v1_1.zip updates/QuadratureFieldProcessor_v1_1.sha256 updates/QuadratureFieldProcessor_v1_1_Windows_x64.zip updates/QuadratureFieldProcessor_v1_1_Windows_x64.sha256 --target $env:GITHUB_SHA --title 'Quadrature Field Processor 1.1' --notes 'First-harmonic X1/Y1 processing of native ME folders with equal field-point centering and live PCA center shifts. Export writes exactly two figures (amplitude and phase in one selected format), one system/processing parameter JSON and optional data CSV. Complex-plane controls remain in the GUI. Numerical tests and frozen Windows checks using the actual measurement writer pass before publication.'
           exit $LASTEXITCODE
